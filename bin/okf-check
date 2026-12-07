@@ -39,7 +39,7 @@ while IFS= read -r file; do
   if ! grep -q "](/${file#./})" "$(dirname "${file}")/index.md" 2>/dev/null; then
     fail "${file}" "not listed in $(dirname "${file}")/index.md"
   fi
-done < <(find . -name '.*' -prune -o -name '*.md' -print | sort)
+done < <(find . -path './.*' -prune -o -name '*.md' -print | sort)
 
 if test "${failures}" -gt 0; then
   echo "${failures} problem(s)"
