@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# The commit history is the brain's audit log: every commit must say why in its body
+body="$(sed -e '/^#/d' "${1}" | sed -e '1,/^[[:space:]]*$/d' | grep -v -E '^[A-Za-z-]+: ' | grep -v -E '^[[:space:]]*$' || true)"
+if test -z "${body}"; then
+  echo "Commit message needs a body explaining why this change was made (the history is the audit log)."
+  exit 1
+fi

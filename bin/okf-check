@@ -1,0 +1,48 @@
+#!/bin/bash
+
+# Check this brain is a conformant OKF bundle: every concept (any .md except index.md, MEMORY.md
+# and README.md) opens with a YAML frontmatter block that closes and has a non-empty type; index.md
+# carries frontmatter only at the root. Needs only bash, find and sed.
+
+set -e
+cd "$(dirname "$0")/.."
+
+failures=0
+fail() {
+  echo "${1}: ${2}"
+  failures=$((failures + 1))
+}
+
+while IFS= read -r file; do
+  name="${file##*/}"
+  case "${file}" in
+    ./MEMORY.md|./README.md) continue ;;
+  esac
+  if test "${name}" = "index.md"; then
+    if test "${file}" != "./index.md" && test "$(head -n1 "${file}")" = "---"; then
+      fail "${file}" "only the root index.md may have frontmatter"
+    fi
+    continue
+  fi
+  test "${name}" = "log.md" && fail "${file}" "no log.md, the commit history is the log" && continue
+  if test "$(head -n1 "${file}")" != "---"; then
+    fail "${file}" "missing frontmatter"
+    continue
+  fi
+  frontmatter="$(sed -n '2,/^---$/p' "${file}")"
+  if test "$(echo "${frontmatter}" | tail -n1)" != "---"; then
+    fail "${file}" "frontmatter is not closed"
+    continue
+  fi
+  type="$(echo "${frontmatter}" | sed -n -e 's/^type:[[:space:]]*//p' | sed -e 's/[[:space:]]*#.*//')"
+  test -n "${type}" || fail "${file}" "missing type"
+  if ! grep -q "](/${file#./})" "$(dirname "${file}")/index.md" 2>/dev/null; then
+    fail "${file}" "not listed in $(dirname "${file}")/index.md"
+  fi
+done < <(find . -name '.*' -prune -o -name '*.md' -print | sort)
+
+if test "${failures}" -gt 0; then
+  echo "${failures} problem(s)"
+  exit 1
+fi
+echo "OKF bundle ok"
