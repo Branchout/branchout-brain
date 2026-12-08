@@ -10,5 +10,5 @@ generated: { by: claude-opus-5-5, at: 2026-12-08T11:06:05+13:00 }
 Michael wants the memory auditable through git alone rather than a separate `log.md`.
 
 **How to apply:** one commit per change. The subject says what changed. The body says why: what
-prompted it (a correction, a decision, a discovered fact) and what it replaces. Name the agent in a
-`Co-Authored-By:` trailer. The `commit-msg` hook rejects messages without a body.
+prompted it (a correction, a decision, a discovered fact) and what it replaces. No agent trailer
+(see [no agent attribution](/feedback/no-attribution.md)). The `commit-msg` hook rejects messages without a body.

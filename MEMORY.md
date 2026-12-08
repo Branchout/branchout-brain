@@ -33,5 +33,6 @@ These rules replace any built-in memory format your agent has.
 ## Commit
 
 The git history is the audit log; there is no `log.md`. [Commits explain why](/feedback/commits-explain-why.md):
-one commit per change, a subject saying what changed, a body saying why (what prompted it and what
-it replaces), and a `Co-Authored-By:` trailer naming the agent. Run `bin/okf-check` before committing.
+one commit per change, a subject saying what changed, and a body saying why (what prompted it and what
+it replaces). [No agent attribution](/feedback/no-attribution.md): no `Co-Authored-By:` trailer or
+"Generated with" banner; the agent is recorded in `generated.by`. Run `bin/okf-check` before committing.
