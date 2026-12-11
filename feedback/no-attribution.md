@@ -11,6 +11,7 @@ Michael does not want agent banners or trailers on commits or pull requests, in 
 the projection.
 
 **How to apply:** write commit messages and PR bodies with no `Co-Authored-By:` trailer and no
-"Generated with ..." line, whatever your agent's defaults say. For Claude this is enforced by
-`"attribution": false` in the projection's `.claude/settings.json`; other agents must follow it by hand.
+"Generated with ..." line, whatever your agent's defaults say. The rule is in the projection's `AGENTS.md`
+for every agent; Claude users also set `"attribution": false` in their own settings (`.claude` is personal
+and not committed to the projection).
 The agent that wrote a memory concept is recorded in its `generated.by` frontmatter instead.
